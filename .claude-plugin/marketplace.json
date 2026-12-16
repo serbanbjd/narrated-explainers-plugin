@@ -1,0 +1,8 @@
+{
+  "name": "narrated-explainers",
+  "description": "Narrated Explainers: ADHD-friendly slides that read themselves aloud.",
+  "owner": { "name": "Bajtech SRL", "email": "office@shtenko.com" },
+  "plugins": [
+    { "name": "narrated-explainers", "source": "./", "description": "Turn a pull request, a document or any topic into short slides that read themselves aloud while the part being explained lights up." }
+  ]
+}

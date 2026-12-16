@@ -1,0 +1,25 @@
+{
+  "name": "narrated-explainers",
+  "displayName": "Narrated Explainers",
+  "version": "1.0.0",
+  "description": "Turn a pull request, a document or any topic into short slides that read themselves aloud while the part being explained lights up, with a spoken quiz at the end.",
+  "author": {
+    "name": "Bajtech SRL",
+    "email": "office@shtenko.com",
+    "url": "https://shtenko.com"
+  },
+  "homepage": "https://shtenko.com/connect",
+  "repository": "https://github.com/serbanbjd/narrated-explainers-plugin",
+  "license": "MIT",
+  "keywords": [
+    "adhd",
+    "explainer",
+    "slides",
+    "narration",
+    "text-to-speech",
+    "pull-request",
+    "education",
+    "quiz"
+  ],
+  "privacyPolicyUrl": "https://shtenko.com/privacy"
+}
