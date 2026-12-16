@@ -21,5 +21,6 @@
     "education",
     "quiz"
   ],
-  "privacyPolicyUrl": "https://shtenko.com/privacy"
+  "privacyPolicyUrl": "https://shtenko.com/privacy",
+  "icon": ".claude-plugin/icon.png"
 }
