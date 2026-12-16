@@ -22,5 +22,8 @@
     "quiz"
   ],
   "privacyPolicyUrl": "https://shtenko.com/privacy",
+  "termsOfServiceUrl": "https://shtenko.com/terms",
+  "supportUrl": "https://shtenko.com/support",
+  "documentationUrl": "https://shtenko.com/connect",
   "icon": ".claude-plugin/icon.png"
 }
