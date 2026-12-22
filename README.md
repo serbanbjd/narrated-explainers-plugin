@@ -17,12 +17,8 @@ Ask for one in plain words:
 
 - The skill runs nothing on your computer. It only tells Claude how to write the explainer.
 - The connector sends the explainer Claude writes (slides, narration, quiz and any pictures in it) to `https://shtenko.com`, run by Bajtech SRL. Your conversation is not sent.
-- Validating and listing need no account. Publishing and deleting ask you to sign in to Narrated Explainers (Google, GitHub or email) and to allow the connection. You can disconnect it under Connected apps in Settings.
+- Validating and listing need no account. Publishing and deleting ask you to sign in to Narrated Explainers (Google, GitHub or email) and to allow the connection. You can disconnect it at any time on shtenko.com.
 - New explainers are open to anyone with the link unless you ask for private (only you) or public (listed in Explore).
 - When someone plays an explainer, its narration is turned into speech by a text-to-speech provider.
 
 Privacy: https://shtenko.com/privacy · Terms: https://shtenko.com/terms · Help: https://shtenko.com/support · Setup: https://shtenko.com/connect
-
-## Get it
-
-Add Narrated Explainers from Claude's plugin directory. Or add the connector alone in Claude (Settings, Connectors) with the address `https://shtenko.com/mcp`.

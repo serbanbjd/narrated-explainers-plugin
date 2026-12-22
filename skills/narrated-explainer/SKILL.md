@@ -76,7 +76,7 @@ Code and diff line numbers are **1-based positions inside the block's text**, co
 
 **Source links.** Give a block `source` when it shows something the person may want to open in full: the player adds a small "View source" link under the block, so they can jump to the real thing when they get curious without breaking the flow.
 
-- **PRs: every `code` and `diff` block gets one.** Link the file at the PR's head commit, not a branch, so the link keeps pointing at the right lines after later changes: `https://github.com/<owner>/<repo>/blob/<head-sha>/<path>#L<a>-L<b>`. Use line numbers of the new file: for a diff, the `+` side of the hunk you show (from its `@@ -x,y +a,n @@` header, `a` to `a+n-1`); for a code block, `startLine` to its last line. If the block shows only removed code, link the base commit's file (`.base.sha`) instead. Other blocks about one file or a PR discussion may link there too.
+- **PRs: every `code` and `diff` block gets one.** Link the file at the PR's head commit, not a branch, so the link keeps pointing at the right lines after later changes: `https://github.com/<owner>/<repo>/blob/<head-sha>/<path>#L<a>-L<b>`. Use line numbers of the new file: for a diff, the `+` side of the hunk you show (from its `@@ -x,y +a,n @@` header, `a` to `a+n-1`); for a code block, `startLine` to its last line. If the block shows only removed code, link the base commit's file instead. Other blocks about one file or a PR discussion may link there too.
 - **Topics**: link the doc page, article or section the block is based on, when you have its real URL.
 - Only links you actually saw. Never guess a URL; leave `source` out instead. Links must start with `https://`.
 
@@ -103,7 +103,7 @@ Narrate the whole image first (`"target": "arch"`: what the picture is), then wa
 **Where images come from**
 
 - **Diagrams: draw an SVG yourself.** This is the best option, because you know every coordinate, so regions are exact. Use `viewBox="0 0 W H"` with matching `width`/`height` (around 800x450), 3 to 6 boxes, labels of 1 to 3 words at 20px or more, high contrast, a light background, no external fonts or images. Region = the box's coordinates divided by W or H, times 100, plus a few pixels of padding.
-- **UI screenshots**: if you can run the app, take them in a browser and measure regions from the page: an element's left edge divided by the screenshot's width, times 100, is its `x`, and so on. Crop to the part that matters; a crop beats a tiny region on a full page. Keep it at most about 1600px wide.
+- **UI screenshots**: if you can open the app, take them in a browser and measure regions from the page: an element's left edge divided by the screenshot's width, times 100, is its `x`, and so on. Crop to the part that matters; a crop beats a tiny region on a full page. Keep it at most about 1600px wide.
 - **Images in the PR, or given by the person**: embed the picture itself. Never hotlink private URLs; the player can't load them.
 - When you estimated regions by eye, check them: draw the rectangles onto a copy and look at the result before publishing.
 
@@ -142,7 +142,7 @@ End every explainer with a short multiple-choice quiz. After the last slide the 
 
 Sharing: new explainers open for anyone with the link (`link`). Pass `visibility: "private"` when the content is sensitive (for example a PR in a private repo, unless the person wants to share it), or `"public"` only when the person asks to list it publicly. Republishing the same id keeps its current setting.
 
-**Without the connector**, suggest adding the Narrated Explainers connector (address `https://shtenko.com/mcp`) so you can publish, or give the person the JSON and tell them to open `https://shtenko.com/play` and paste it in to listen to it.
+**Without the connector**, give the person the JSON and tell them to open `https://shtenko.com/play` and paste it in to listen to it.
 
 ## 5. Reply
 
