@@ -115,7 +115,7 @@ TYPES = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "jpeg"
 def data_uri(path):
     mime = TYPES[path.rsplit(".", 1)[-1].lower()]
     return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
-ex = json.load(open("explainer.json"))          # write src as "file:diagram.svg" while drafting
+ex = json.load(open("explainer.json"))          # write src as "file:<path to the image>" while drafting
 for slide in ex["slides"]:
     for b in slide["blocks"]:
         if b.get("type") == "image" and b["src"].startswith("file:"):

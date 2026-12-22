@@ -4,7 +4,7 @@ Turn a pull request, a document or any topic into a short set of slides that rea
 
 Ask for one in plain words:
 
-- "Make a narrated explainer of how photosynthesis works for 12 year olds."
+- "Make a narrated explainer of how photosynthesis works for 14 year olds."
 - "Explain this pull request as a narrated explainer."
 - "Turn these lesson notes into a narrated explainer with a quiz, in Romanian."
 
