@@ -23,12 +23,6 @@ Ask for one in plain words:
 
 Privacy: https://shtenko.com/privacy · Terms: https://shtenko.com/terms · Help: https://shtenko.com/support · Setup: https://shtenko.com/connect
 
-## Install in Claude Code
+## Get it
 
-```
-/plugin install narrated-explainers --marketplace serbanbjd/narrated-explainers-plugin
-```
-
-Once it's listed in Claude's plugin directory, you can also add it from there.
-
-Or add the connector alone in Claude (Settings, Connectors) with the address `https://shtenko.com/mcp`.
+Add Narrated Explainers from Claude's plugin directory. Or add the connector alone in Claude (Settings, Connectors) with the address `https://shtenko.com/mcp`.

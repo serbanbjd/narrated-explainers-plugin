@@ -12,7 +12,7 @@ Full format reference: the `get_format_guide` tool of the Narrated Explainers co
 
 ## 1. Gather the material
 
-- **Pull request**: read the description, the full diff, and enough surrounding code to know *why* it changed. Note the risky parts and what a reviewer should check. Note the PR's head commit SHA too (`gh api repos/<owner>/<repo>/pulls/<n> --jq .head.sha`): you need it for source links.
+- **Pull request**: read the description, the full diff, and enough surrounding code to know *why* it changed. Note the risky parts and what a reviewer should check. Note the PR's head commit SHA too: you need it for source links.
 - **Topic / code area**: read the real sources. Do not invent APIs or behaviour.
 - Work out the single-sentence "what and why" before writing anything.
 
@@ -103,27 +103,13 @@ Narrate the whole image first (`"target": "arch"`: what the picture is), then wa
 **Where images come from**
 
 - **Diagrams: draw an SVG yourself.** This is the best option, because you know every coordinate, so regions are exact. Use `viewBox="0 0 W H"` with matching `width`/`height` (around 800x450), 3 to 6 boxes, labels of 1 to 3 words at 20px or more, high contrast, a light background, no external fonts or images. Region = the box's coordinates divided by W or H, times 100, plus a few pixels of padding.
-- **UI screenshots**: if you can run the app, take them with Playwright and measure regions from the page: `box = await page.locator(sel).bounding_box()`, then `x = box["x"] / viewport_width * 100` and so on (screenshot the viewport, or subtract the clip origin). Crop to the part that matters; a crop beats a tiny region on a full page. Keep it at most about 1600px wide.
-- **Images in the PR, or given by the person**: download them (with `gh` for attachments in private repos), then embed. Never hotlink private URLs; the player can't load them.
-- When you estimated regions by eye, check them: draw the rectangles onto a copy with Pillow and look at the result before publishing.
+- **UI screenshots**: if you can run the app, take them in a browser and measure regions from the page: an element's left edge divided by the screenshot's width, times 100, is its `x`, and so on. Crop to the part that matters; a crop beats a tiny region on a full page. Keep it at most about 1600px wide.
+- **Images in the PR, or given by the person**: embed the picture itself. Never hotlink private URLs; the player can't load them.
+- When you estimated regions by eye, check them: draw the rectangles onto a copy and look at the result before publishing.
 
-**Embedding**: put the image in `src` as a base64 data URI (PNG, JPEG, GIF, WebP or SVG, max 5 MB each). On publish, the server stores each image once and rewrites `src` to a `/media/...` path. Build the JSON with a script rather than pasting base64 by hand:
+**Embedding**: put the image in `src` as a base64 data URI (PNG, JPEG, GIF, WebP or SVG, max 5 MB each). On publish, the server stores each image once and rewrites `src` to a `/media/...` path.
 
-```python
-import base64, json
-TYPES = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif", "webp": "image/webp"}
-def data_uri(path):
-    mime = TYPES[path.rsplit(".", 1)[-1].lower()]
-    return f"data:{mime};base64," + base64.b64encode(open(path, "rb").read()).decode()
-ex = json.load(open("explainer.json"))          # write src as "file:<path to the image>" while drafting
-for slide in ex["slides"]:
-    for b in slide["blocks"]:
-        if b.get("type") == "image" and b["src"].startswith("file:"):
-            b["src"] = data_uri(b["src"][5:])
-json.dump(ex, open("explainer.publish.json", "w"))
-```
-
-Then validate and publish `explainer.publish.json`. A public `https://` image URL also works as `src` without embedding.
+A public `https://` image URL also works as `src` without embedding.
 
 ## 3c. Quiz: check understanding
 
@@ -156,13 +142,7 @@ End every explainer with a short multiple-choice quiz. After the last slide the 
 
 Sharing: new explainers open for anyone with the link (`link`). Pass `visibility: "private"` when the content is sensitive (for example a PR in a private repo, unless the person wants to share it), or `"public"` only when the person asks to list it publicly. Republishing the same id keeps its current setting.
 
-**Without the connector**, you can still check the JSON (this sends only the explainer, needs no sign-in and saves nothing):
-
-```bash
-curl -sS -X POST "https://shtenko.com/api/validate" -H "Content-Type: application/json" --data @explainer.json
-```
-
-Fix every error in `errors` until `ok` is true. Then suggest adding the Narrated Explainers connector (address `https://shtenko.com/mcp`) so you can publish, or give the person the JSON and tell them to open `https://shtenko.com/play` and paste it in to listen to it.
+**Without the connector**, suggest adding the Narrated Explainers connector (address `https://shtenko.com/mcp`) so you can publish, or give the person the JSON and tell them to open `https://shtenko.com/play` and paste it in to listen to it.
 
 ## 5. Reply
 
